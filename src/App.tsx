@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Clock3,
-  Globe2, Menu, PackageSearch, Search, ShieldCheck, Truck
+  Globe2, Menu, PackageSearch, Search, ShieldCheck, Truck, X
 } from 'lucide-react'
 
 
@@ -111,6 +111,8 @@ function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [formNotice, setFormNotice] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState(() => new URLSearchParams(window.location.search).get('producto') ?? '')
+  const [selectedSector, setSelectedSector] = useState(() => new URLSearchParams(window.location.search).get('sector') ?? '')
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([])
 
   function handlePrototypeSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -289,12 +291,15 @@ function HomePage() {
             <form className="request-form" onSubmit={handlePrototypeSubmit}>
               <div className="form-heading"><span>01 / NUEVA SOLICITUD</span><h3>Describe lo que necesitas</h3></div>
               <label>Producto o material<input required value={selectedProduct} onChange={(event) => setSelectedProduct(event.target.value)} placeholder="Ej. Bolsas de basura industriales" /></label>
+              <label>Sector o tipo de negocio<select value={selectedSector} onChange={(event) => setSelectedSector(event.target.value)}><option value="">Seleccionar sector (opcional)</option>{sectorCatalogs.map((sector) => <option key={sector.id} value={sector.name}>{sector.name}</option>)}<option value="Otro">Otro</option></select></label>
               <div className="form-row">
                 <label>Cantidad aproximada<input required placeholder="Ej. 10,000 piezas" /></label>
                 <label>Unidad de medida<select defaultValue=""><option value="" disabled>Seleccionar</option><option>Piezas</option><option>Cajas</option><option>Paquetes</option><option>Kilogramos</option><option>Litros</option><option>Otra</option></select></label>
               </div>
-              <label>Características o especificaciones<textarea rows={3} placeholder="Medidas, material, presentación, uso, marca de referencia..." /></label>
-              <label>Ciudad o lugar de entrega<input placeholder="Ej. Zacatecas, Zacatecas" /></label>
+              <label>Características o especificaciones<textarea required rows={3} placeholder="Medidas, material, presentación, uso, marca de referencia..." /></label>
+              <label className="form-file-field">Fotografías o documentos de referencia <input type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" onChange={(event) => setSelectedFiles(Array.from(event.target.files ?? []))} /><small>Adjunta imágenes, fichas técnicas o documentos que ayuden a identificar el producto.</small></label>
+              {selectedFiles.length > 0 && <ul className="selected-file-list">{selectedFiles.map((file, index) => <li key={file.name + index}>{file.name} <span>{Math.max(1, Math.round(file.size / 1024))} KB</span></li>)}</ul>
+              <label>Ciudad o lugar de entrega<input required placeholder="Ej. Zacatecas, Zacatecas" /></label>
               <div className="form-row">
                 <label>Nombre<input required placeholder="Tu nombre" /></label>
                 <label>Empresa<input placeholder="Nombre de tu negocio" /></label>
@@ -304,8 +309,8 @@ function HomePage() {
                 <label>Teléfono / WhatsApp<input required type="tel" placeholder="Tu número de contacto" /></label>
               </div>
               <button className="button button-primary form-submit" type="submit">Preparar solicitud <ArrowRight size={18} /></button>
-              {formNotice && <p className="prototype-notice" role="status">Esta es una vista inicial del formulario. En la siguiente etapa conectaremos el envío seguro de solicitudes para que lleguen directamente a Grupo Vallaren.</p>}
-              <small className="form-legal">La información se utilizará únicamente para dar seguimiento a tu solicitud. Aviso de privacidad pendiente de incorporar.</small>
+              {formNotice && <p className="prototype-notice" role="status">La solicitud está preparada en esta demostración, pero todavía no se ha enviado. El envío, almacenamiento de datos y archivos se habilitarán al conectar el sistema seguro de recepción de Grupo Vallaren.</p>}
+              <small className="form-legal">Este formulario todavía no transmite ni almacena tus datos o archivos. Antes de recibir solicitudes reales incorporaremos el aviso de privacidad y el envío seguro.</small>
             </form>
           </div>
         </section>
