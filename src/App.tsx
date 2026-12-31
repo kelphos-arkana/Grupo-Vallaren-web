@@ -141,6 +141,7 @@ function HomePage() {
             {navigation.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
             ))}
+            <a href="/acceso" onClick={() => setMenuOpen(false)}>Mi cuenta</a>
             <a className="nav-cta" href="#solicitud" onClick={() => setMenuOpen(false)}>Solicitar producto <ArrowUpRight size={16} /></a>
           </nav>
         </div>
