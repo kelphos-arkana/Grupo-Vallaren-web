@@ -1,17 +1,12 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowLeft, ArrowRight, LockKeyhole, UserRound, ShieldCheck } from 'lucide-react'
-
-type PortalMode = 'cliente' | 'admin'
-type AccessMode = 'entrar' | 'crear'
+import { ArrowLeft, ArrowRight, LockKeyhole, ShieldCheck, PackageSearch, ClipboardList, FileText, Image as ImageIcon } from 'lucide-react'
 
 export default function PortalPage() {
-  const [portal, setPortal] = useState<PortalMode>('cliente')
-  const [access, setAccess] = useState<AccessMode>('entrar')
   const [notice, setNotice] = useState('')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setNotice('Esta pantalla es la primera versión del portal. El registro y el inicio de sesión se activarán al conectar la autenticación segura y la base de datos.')
+    setNotice('El acceso todavía no está activo. El siguiente paso es conectar la autenticación segura y la base de datos para habilitar únicamente tu cuenta de administración.')
   }
 
   return (
@@ -22,47 +17,29 @@ export default function PortalPage() {
       </header>
       <section className="portal-layout">
         <div className="portal-intro">
-          <span className="eyebrow">GRUPO VALLAREN · PORTAL</span>
-          <h1>Un espacio para <em>cada relación.</em></h1>
-          <p>Consulta tus solicitudes y cotizaciones, o administra los catálogos y la operación comercial desde un acceso protegido.</p>
+          <span className="eyebrow">GRUPO VALLAREN · ÁREA PRIVADA</span>
+          <h1>Tu operación, <em>bajo control.</em></h1>
+          <p>Un espacio privado para administrar la información comercial de Grupo Vallaren. Los clientes no necesitan crear cuentas: tú recibes sus solicitudes y mantienes la relación directamente.</p>
           <div className="portal-benefits">
-            <div><UserRound size={19} /><span><strong>Clientes</strong><small>Tu negocio, solicitudes y cotizaciones.</small></span></div>
-            <div><ShieldCheck size={19} /><span><strong>Administración</strong><small>Herramientas privadas para Grupo Vallaren.</small></span></div>
+            <div><PackageSearch size={19} /><span><strong>Catálogos y productos</strong><small>Agregar, editar, ocultar y organizar productos.</small></span></div>
+            <div><ImageIcon size={19} /><span><strong>Contenido comercial</strong><small>Actualizar fotografías, descripciones y categorías.</small></span></div>
+            <div><ClipboardList size={19} /><span><strong>Solicitudes</strong><small>Revisar contactos y dar seguimiento a cada oportunidad.</small></span></div>
+            <div><FileText size={19} /><span><strong>Cotizaciones</strong><small>Preparar propuestas y registrar el estado de cada pedido.</small></span></div>
           </div>
         </div>
         <section className="portal-card">
-          <div className="portal-role-switch" aria-label="Tipo de acceso">
-            <button type="button" className={portal === 'cliente' ? 'active' : ''} onClick={() => { setPortal('cliente'); setNotice('') }}><UserRound size={17} /> Soy cliente</button>
-            <button type="button" className={portal === 'admin' ? 'active' : ''} onClick={() => { setPortal('admin'); setNotice('') }}><LockKeyhole size={17} /> Administración</button>
-          </div>
-          {portal === 'cliente' ? (
-            <>
-              <div className="portal-card-heading"><span>ÁREA DE CLIENTES</span><h2>{access === 'entrar' ? 'Bienvenido de nuevo' : 'Crea tu perfil'}</h2><p>{access === 'entrar' ? 'Accede para consultar la actividad de tu negocio.' : 'Registra tu negocio para dar seguimiento a tus solicitudes.'}</p></div>
-              <div className="portal-mode-switch"><button type="button" className={access === 'entrar' ? 'active' : ''} onClick={() => { setAccess('entrar'); setNotice('') }}>Iniciar sesión</button><button type="button" className={access === 'crear' ? 'active' : ''} onClick={() => { setAccess('crear'); setNotice('') }}>Crear cuenta</button></div>
-              <form className="portal-form" onSubmit={handleSubmit}>
-                {access === 'crear' && <label>Nombre de contacto<input required placeholder="Tu nombre" /></label>}
-                {access === 'crear' && <label>Nombre del negocio<input required placeholder="Empresa o negocio" /></label>}
-                <label>Correo electrónico<input type="email" required placeholder="nombre@empresa.com" /></label>
-                <label>Contraseña<input type="password" required minLength={8} placeholder="Mínimo 8 caracteres" /></label>
-                <button className="button button-primary portal-submit" type="submit">{access === 'entrar' ? 'Entrar a mi cuenta' : 'Crear perfil'} <ArrowRight size={17} /></button>
-              </form>
-            </>
-          ) : (
-            <>
-              <div className="portal-card-heading"><span>ACCESO RESTRINGIDO</span><h2>Administración</h2><p>Espacio reservado para el equipo autorizado de Grupo Vallaren.</p></div>
-              <div className="portal-admin-notice"><ShieldCheck size={22} /><div><strong>Panel privado</strong><p>Desde aquí se gestionarán catálogos, productos, precios, fotografías y solicitudes. El acceso se habilitará únicamente para cuentas autorizadas.</p></div></div>
-              <form className="portal-form" onSubmit={handleSubmit}>
-                <label>Correo de administrador<input type="email" required placeholder="Correo autorizado" /></label>
-                <label>Contraseña<input type="password" required placeholder="Tu contraseña" /></label>
-                <button className="button button-primary portal-submit" type="submit">Acceder al panel <ArrowRight size={17} /></button>
-              </form>
-            </>
-          )}
+          <div className="portal-card-heading"><span>ACCESO RESTRINGIDO</span><h2>Administración</h2><p>Esta entrada estará reservada para la cuenta propietaria de Grupo Vallaren.</p></div>
+          <div className="portal-admin-notice"><ShieldCheck size={22} /><div><strong>Solo personal autorizado</strong><p>No habrá registro público ni creación de cuentas de cliente. La cuenta administradora se configurará de forma privada.</p></div></div>
+          <form className="portal-form" onSubmit={handleSubmit}>
+            <label>Correo de administrador<input type="email" required placeholder="Correo autorizado" autoComplete="username" /></label>
+            <label>Contraseña<input type="password" required placeholder="Tu contraseña" autoComplete="current-password" /></label>
+            <button className="button button-primary portal-submit" type="submit">Acceder al panel <ArrowRight size={17} /></button>
+          </form>
           {notice && <p className="portal-notice" role="status">{notice}</p>}
-          <p className="portal-security"><LockKeyhole size={14} /> El acceso real se activará al configurar la autenticación segura.</p>
+          <p className="portal-security"><LockKeyhole size={14} /> Acceso deshabilitado hasta conectar autenticación segura. Esta pantalla todavía no valida credenciales.</p>
         </section>
       </section>
-      <footer className="portal-footer"><span>© {new Date().getFullYear()} Grupo Vallaren</span><span>Abastecimiento · Conexión · Oportunidades</span></footer>
+      <footer className="portal-footer"><span>© {new Date().getFullYear()} Grupo Vallaren</span><span>Administración privada</span></footer>
     </main>
   )
 }
