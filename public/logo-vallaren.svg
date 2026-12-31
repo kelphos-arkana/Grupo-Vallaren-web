@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 210" role="img" aria-labelledby="title">
+  <title id="title">Grupo Vallaren</title>
+  <g fill="#0799B8">
+    <path d="M20 8h118l-47 76-23-31H35l48 75 89-120h-38l-52 70-21-29H20z" opacity="0"/>
+    <rect x="10" y="8" width="112" height="112" rx="13"/>
+  </g>
+  <path d="M37 48h18l17 25 37-57h20L73 111z" fill="#fff" transform="translate(-1 0) scale(.92 1)"/>
+  <text x="145" y="79" fill="#0799B8" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" letter-spacing="5">GRUPO</text>
+  <text x="145" y="119" fill="#0799B8" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" letter-spacing="1">VALLAREN</text>
+</svg>
