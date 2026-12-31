@@ -23,7 +23,7 @@ const navigation = [
 ]
 
 function productSlug(name: string) {
-  return name.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
 function ProductDetailPage({ sector, product, index }: { sector: (typeof sectorCatalogs)[number], product: string[], index: number }) {
