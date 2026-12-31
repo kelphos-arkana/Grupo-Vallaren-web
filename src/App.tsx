@@ -7,6 +7,7 @@ import {
 const navigation = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Qué hacemos', href: '#soluciones' },
+  { label: 'Sectores y catálogo', href: '#catalogo' },
   { label: 'Cómo funciona', href: '#proceso' },
   { label: 'Nosotros', href: '#nosotros' },
 ]
@@ -105,8 +106,8 @@ function App() {
                 <div className="card-icon"><PackageSearch size={23} /></div>
                 <span className="card-kicker">CATÁLOGO COMERCIAL</span>
                 <h3>Productos para tu operación</h3>
-                <p>Un espacio para conocer las líneas de productos que Grupo Vallaren incorpora y ofrece a sus clientes.</p>
-                <span className="coming-soon">Catálogo en preparación</span>
+                <p>Explora una muestra de suministros y consumibles que pueden ayudar a mantener tu operación en marcha.</p>
+                <a href="#catalogo">Explorar muestra comercial <ArrowUpRight size={17} /></a>
                 <div className="card-watermark">02</div>
               </article>
               <article className="solution-card">
@@ -117,6 +118,74 @@ function App() {
                 <a href="#proceso">Conoce el proceso <ArrowUpRight size={17} /></a>
                 <div className="card-watermark">03</div>
               </article>
+            </div>
+          </div>
+        </section>
+
+
+        <section className="section catalog-section" id="catalogo">
+          <div className="container">
+            <div className="catalog-intro">
+              <div>
+                <div className="eyebrow">MUESTRA COMERCIAL · POR SECTOR</div>
+                <h2>Soluciones para distintos tipos de <em>negocio.</em></h2>
+              </div>
+              <p>Esta selección es una muestra de las líneas de suministro que podemos explorar. Si buscas algo diferente, también podemos localizarlo y prepararte una propuesta.</p>
+            </div>
+            <div className="catalog-grid">
+              <article className="catalog-card catalog-mining">
+                <div className="catalog-card-top"><span className="catalog-number">01</span><span className="catalog-tag">INDUSTRIA</span></div>
+                <div className="catalog-symbol"><ShieldCheck size={25} /></div>
+                <h3>Minería e industria</h3>
+                <p>Consumibles para operación, mantenimiento y protección del personal.</p>
+                <ul><li>Guantes de nitrilo y de trabajo</li><li>Lentes y artículos de protección</li><li>Materiales de limpieza industrial</li><li>Cintas, cinchos y consumibles</li></ul>
+                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
+              </article>
+              <article className="catalog-card catalog-food">
+                <div className="catalog-card-top"><span className="catalog-number">02</span><span className="catalog-tag">ALIMENTOS</span></div>
+                <div className="catalog-symbol"><PackageSearch size={25} /></div>
+                <h3>Restaurantes y cafeterías</h3>
+                <p>Artículos de uso constante para preparación, servicio y entrega.</p>
+                <ul><li>Guantes desechables</li><li>Contenedores y vasos para alimentos</li><li>Bolsas y papel para empaque</li><li>Servilletas y consumibles de servicio</li></ul>
+                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
+              </article>
+              <article className="catalog-card catalog-clean">
+                <div className="catalog-card-top"><span className="catalog-number">03</span><span className="catalog-tag">MANTENIMIENTO</span></div>
+                <div className="catalog-symbol"><CheckCircle2 size={25} /></div>
+                <h3>Limpieza y mantenimiento</h3>
+                <p>Consumibles para conservar espacios, equipos y áreas de trabajo.</p>
+                <ul><li>Fibras, esponjas y paños de microfibra</li><li>Bolsas para residuos</li><li>Atomizadores y dispensadores</li><li>Trapeadores y accesorios</li></ul>
+                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
+              </article>
+              <article className="catalog-card catalog-retail">
+                <div className="catalog-card-top"><span className="catalog-number">04</span><span className="catalog-tag">COMERCIO</span></div>
+                <div className="catalog-symbol"><PackageSearch size={25} /></div>
+                <h3>Comercios y tiendas</h3>
+                <p>Materiales que facilitan el empaque, etiquetado y operación diaria.</p>
+                <ul><li>Bolsas de distintos materiales</li><li>Rollos térmicos y etiquetas</li><li>Cinta adhesiva y película stretch</li><li>Material de embalaje</li></ul>
+                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
+              </article>
+              <article className="catalog-card catalog-workshop">
+                <div className="catalog-card-top"><span className="catalog-number">05</span><span className="catalog-tag">SERVICIOS</span></div>
+                <div className="catalog-symbol"><Truck size={25} /></div>
+                <h3>Talleres y servicios</h3>
+                <p>Artículos de consumo frecuente para talleres y pequeños negocios.</p>
+                <ul><li>Guantes y paños de trabajo</li><li>Cinchos y cintas técnicas</li><li>Lijas y abrasivos</li><li>Consumibles de limpieza</li></ul>
+                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
+              </article>
+              <article className="catalog-card catalog-hospitality">
+                <div className="catalog-card-top"><span className="catalog-number">06</span><span className="catalog-tag">HOSPITALIDAD</span></div>
+                <div className="catalog-symbol"><Globe2 size={25} /></div>
+                <h3>Hoteles y servicios</h3>
+                <p>Suministros prácticos para limpieza, atención y mantenimiento.</p>
+                <ul><li>Bolsas y artículos de limpieza</li><li>Guantes desechables</li><li>Paños y fibras</li><li>Consumibles para áreas comunes</li></ul>
+                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
+              </article>
+            </div>
+            <div className="catalog-footnote"><span>NOTA</span> Los productos mostrados son ilustrativos y representan líneas de suministro posibles. Disponibilidad, especificaciones, cantidades y precios se confirman mediante cotización.</div>
+            <div className="catalog-custom">
+              <div><span className="eyebrow">¿NO ENCUENTRAS LO QUE BUSCAS?</span><h3>Lo buscamos por ti.</h3><p>Cuéntanos qué producto necesitas, aunque no aparezca en esta muestra. Grupo Vallaren puede investigar alternativas nacionales e internacionales.</p></div>
+              <a className="button button-primary" href="#solicitud">Solicitar un producto <ArrowRight size={18} /></a>
             </div>
           </div>
         </section>
@@ -194,7 +263,7 @@ function App() {
       <footer className="footer">
         <div className="container footer-main">
           <div className="footer-brand"><img src="/logo-vallaren.svg" alt="Grupo Vallaren" /><p>Conectamos empresas con nuevas oportunidades de abastecimiento.</p></div>
-          <div><span className="footer-title">EXPLORA</span><a href="#soluciones">Qué hacemos</a><a href="#proceso">Cómo funciona</a><a href="#nosotros">Nosotros</a></div>
+          <div><span className="footer-title">EXPLORA</span><a href="#soluciones">Qué hacemos</a><a href="#catalogo">Sectores y catálogo</a><a href="#proceso">Cómo funciona</a><a href="#nosotros">Nosotros</a></div>
           <div><span className="footer-title">CONTACTO</span><span>Canales de contacto próximamente</span><span>Atención comercial</span></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Grupo Vallaren. Todos los derechos reservados.</span><span>Abastecimiento · Conexión · Oportunidades</span></div>
