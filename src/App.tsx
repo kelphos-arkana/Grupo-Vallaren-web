@@ -62,7 +62,7 @@ function CatalogSectorPage({ sector }: { sector: (typeof sectorCatalogs)[number]
   )
 }
 
-function App() {
+function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [formNotice, setFormNotice] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState(() => new URLSearchParams(window.location.search).get('producto') ?? '')
@@ -280,6 +280,16 @@ function App() {
       </footer>
     </div>
   )
+}
+
+function App() {
+  const catalogMatch = window.location.pathname.match(/^\/catalogo\/([^/]+)\/?$/)
+  if (catalogMatch) {
+    const sector = sectorCatalogs.find((item) => item.id === catalogMatch[1])
+    if (sector) return <CatalogSectorPage sector={sector} />
+    return <main className="catalog-not-found"><h1>Catálogo no encontrado</h1><a href="/#catalogo">Volver a los sectores</a></main>
+  }
+  return <HomePage />
 }
 
 export default App
