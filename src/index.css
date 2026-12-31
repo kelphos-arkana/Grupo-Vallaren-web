@@ -41,3 +41,74 @@
 .catalog-custom .button{flex-shrink:0}
 @media(max-width:900px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-intro{gap:35px}}
 @media(max-width:600px){.catalog-section{padding:70px 0}.catalog-intro{grid-template-columns:1fr;gap:15px}.catalog-grid{grid-template-columns:1fr}.catalog-card{min-height:0}.catalog-card>p{min-height:0}.catalog-custom{align-items:flex-start;flex-direction:column;padding:25px 22px}.catalog-custom .button{width:100%}}
+
+
+/* Ajustes de identidad y legibilidad */
+.visual-mark{display:block;width:112px;height:112px;margin:0 0 5px;object-fit:contain;letter-spacing:normal}
+.visual-center{gap:0}
+.why-symbol{display:block;width:158px;height:158px;margin:0 auto 12px;object-fit:contain;letter-spacing:normal}
+.hero-lead{font-size:18px;line-height:1.75}
+.hero-promise{font-size:14px}
+.nav-links{font-size:15px;gap:30px}
+.topline{font-size:12px}
+.value-grid b{font-size:14px}
+.value-grid small{font-size:13px}
+.section-heading>p,.catalog-intro>p{font-size:16px;line-height:1.75}
+.solution-card h3{font-size:22px}
+.solution-card p{font-size:14px;line-height:1.75}
+.solution-card>a{font-size:14px}
+.card-kicker{font-size:11px}
+.catalog-card h3{font-size:21px}
+.catalog-card>p{font-size:14px;line-height:1.7}
+.catalog-card li{font-size:13px;line-height:1.55}
+.catalog-card>a{font-size:13px}
+.catalog-tag{font-size:10px}
+.catalog-footnote{font-size:13px;line-height:1.7}
+.catalog-custom p{font-size:14px;line-height:1.75}
+.process-intro>p,.why-copy>p,.request-copy>p{font-size:15px;line-height:1.8}
+.process-step h3{font-size:18px}
+.process-step p{font-size:14px;line-height:1.7}
+.trust-points span{font-size:14px}
+.request-form label{font-size:13px}
+.request-form input,.request-form textarea,.request-form select{font-size:14px;padding:14px}
+.form-heading span,.form-legal{font-size:11px}
+.prototype-notice{font-size:13px}
+.request-note b{font-size:14px}
+.request-note small{font-size:12px}
+.button{font-size:14px;padding:16px 22px}
+.footer-main>div:not(:first-child){font-size:13px}
+.footer-brand p{font-size:13px}
+.footer-title{font-size:10px}
+.footer-bottom{font-size:11px}
+.closing-inner h2{font-size:30px}
+@media(max-width:700px){
+  .visual-mark{width:94px;height:94px}
+  .why-symbol{width:132px;height:132px}
+  .hero-lead{font-size:16px}
+  .hero-promise{font-size:13px}
+  .nav-links{font-size:15px}
+  .value-grid b{font-size:14px}
+  .value-grid small{font-size:13px}
+  .section-heading>p,.catalog-intro>p{font-size:15px}
+  .solution-card h3{font-size:21px}
+  .solution-card p{font-size:14px}
+  .solution-card>a{font-size:14px}
+  .catalog-card h3{font-size:21px}
+  .catalog-card>p{font-size:14px}
+  .catalog-card li{font-size:14px}
+  .catalog-card>a{font-size:14px}
+  .catalog-footnote{font-size:13px}
+  .catalog-custom p{font-size:14px}
+  .process-intro>p,.why-copy>p,.request-copy>p{font-size:14px}
+  .process-step h3{font-size:16px}
+  .process-step p{font-size:13px}
+  .request-form label{font-size:13px}
+  .request-form input,.request-form textarea,.request-form select{font-size:16px}
+  .request-note b{font-size:13px}
+  .request-note small{font-size:12px}
+  .button{font-size:14px}
+  .footer-main>div:not(:first-child){font-size:13px}
+  .footer-brand p{font-size:13px}
+  .footer-bottom{font-size:11px}
+  .closing-inner h2{font-size:26px}
+}
