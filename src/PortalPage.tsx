@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowLeft, ArrowRight, Building2, LockKeyhole, UserRound, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowRight, LockKeyhole, UserRound, ShieldCheck } from 'lucide-react'
 
 type PortalMode = 'cliente' | 'admin'
 type AccessMode = 'entrar' | 'crear'
