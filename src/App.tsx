@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Clock3,
   Globe2, Menu, PackageSearch, Search, ShieldCheck, Truck, X
@@ -114,7 +114,7 @@ function HomePage() {
   const [selectedSector, setSelectedSector] = useState(() => new URLSearchParams(window.location.search).get('sector') ?? '')
   const [selectedFiles, setSelectedFiles] = useState<File[]>([])
 
-  function handlePrototypeSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handlePrototypeSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setFormNotice(true)
   }
