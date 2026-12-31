@@ -1,3 +1,4 @@
+import PortalPage from './PortalPage'
 import { useState, type FormEvent } from 'react'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Clock3,
@@ -333,6 +334,7 @@ function HomePage() {
 }
 
 function App() {
+  if (window.location.pathname.replace(/\\/$/, '') === '/acceso') return <PortalPage />
   const productMatch = window.location.pathname.match(/^\/producto\/([^/]+)\/([^/]+)\/?$/)
   if (productMatch) {
     const sector = sectorCatalogs.find((item) => item.id === productMatch[1])
