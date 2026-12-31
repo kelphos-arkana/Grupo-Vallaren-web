@@ -22,11 +22,50 @@ const navigation = [
   { label: 'Nosotros', href: '#nosotros' },
 ]
 
+function CatalogSectorPage({ sector }: { sector: (typeof sectorCatalogs)[number] }) {
+  return (
+    <div className="site-shell catalog-page-shell">
+      <div className="topline"><div className="container topline-inner"><span>Abastecimiento inteligente para empresas</span><span className="topline-note">GRUPO VALLAREN · CATÁLOGO COMERCIAL</span></div></div>
+      <header className="header">
+        <div className="container nav-wrap">
+          <a className="brand" href="/" aria-label="Grupo Vallaren, inicio"><img src="/logo-vallaren.svg" alt="Grupo Vallaren" /></a>
+          <nav className="catalog-page-nav"><a href="/#catalogo">Todos los sectores</a><a href="/#solicitud" className="nav-cta">Solicitar producto <ArrowUpRight size={16} /></a></nav>
+        </div>
+      </header>
+      <main>
+        <section className="catalog-page-hero">
+          <div className="container">
+            <a className="catalog-back-link" href="/#catalogo"><ArrowRight size={15} /> Volver a sectores y catálogos</a>
+            <div className="eyebrow">GRUPO VALLAREN · CATÁLOGO POR SECTOR</div>
+            <div className="catalog-page-heading"><div><h1>{sector.name}</h1><p>{sector.description}</p></div><span className="catalog-page-tag">{sector.tag}</span></div>
+            <div className="catalog-page-rule"><span>SELECCIÓN DE PRODUCTOS</span><span>{sector.products.length} LÍNEAS DE PRODUCTO</span></div>
+          </div>
+        </section>
+        <section className="catalog-products-section">
+          <div className="container">
+            <div className="catalog-products-grid">
+              {sector.products.map(([name, description], index) => (
+                <article className="catalog-product-card" key={name}>
+                  <div className="catalog-product-image"><span>Fotografía de producto pendiente</span><small>{String(index + 1).padStart(2, '0')}</small></div>
+                  <div className="catalog-product-copy"><span className="catalog-product-kicker">GRUPO VALLAREN · {sector.tag}</span><h2>{name}</h2><p>{description}</p><a href={`/?producto=${encodeURIComponent(name)}#solicitud`} className="catalog-product-quote">Solicitar cotización <ArrowUpRight size={16} /></a></div>
+                </article>
+              ))}
+            </div>
+            <div className="catalog-page-notice"><strong>Información comercial:</strong> Este catálogo es una muestra de líneas de suministro. Presentaciones, materiales, especificaciones, cantidades, disponibilidad y precios se confirman mediante cotización.</div>
+            <div className="catalog-page-custom"><div><span className="eyebrow">¿BUSCAS ALGO DIFERENTE?</span><h2>También podemos encontrarlo.</h2><p>Si necesitas un producto que no aparece aquí, cuéntanos qué estás buscando y prepararemos una propuesta.</p></div><a className="button button-primary" href="/#solicitud">Solicitar otro producto <ArrowRight size={18} /></a></div>
+            <div className="catalog-sector-switch"><span>EXPLORA OTROS SECTORES</span><div>{sectorCatalogs.filter(item => item.id !== sector.id).map(item => <a key={item.id} href={`/catalogo/${item.id}`}>{item.name} <ArrowUpRight size={13} /></a>)}</div></div>
+          </div>
+        </section>
+      </main>
+      <footer className="footer"><div className="container footer-bottom"><span>© {new Date().getFullYear()} Grupo Vallaren. Todos los derechos reservados.</span><a href="/">Volver al inicio</a></div></footer>
+    </div>
+  )
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [formNotice, setFormNotice] = useState(false)
-  const [selectedSector, setSelectedSector] = useState<string | null>(null)
-  const [selectedProduct, setSelectedProduct] = useState('')
+  const [selectedProduct, setSelectedProduct] = useState(() => new URLSearchParams(window.location.search).get('producto') ?? '')
 
   function handlePrototypeSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -148,7 +187,7 @@ function App() {
                   <div className="catalog-symbol"><PackageSearch size={25} /></div>
                   <h3>{sector.name}</h3><p>{sector.description}</p>
                   <span className="catalog-item-count">{sector.products.length} líneas de producto</span>
-                  <button className="catalog-open-button" type="button" onClick={() => setSelectedSector(sector.id)}>Abrir catálogo <ArrowUpRight size={16} /></button>
+                  <a className="catalog-open-button" href={`/catalogo/${sector.id}`}>Abrir catálogo <ArrowUpRight size={16} /></a>
                 </article>
               ))}
             </div>
@@ -158,31 +197,7 @@ function App() {
               <a className="button button-primary" href="#solicitud">Solicitar un producto <ArrowRight size={18} /></a>
             </div>
           </div>
-          {selectedSector && (() => {
-            const sector = sectorCatalogs.find((item) => item.id === selectedSector)
-            if (!sector) return null
-            return (
-              <div className="catalog-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedSector(null) }}>
-                <section className="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="catalog-modal-title">
-                  <div className="catalog-modal-header">
-                    <div><span className="eyebrow">GRUPO VALLAREN · CATÁLOGO</span><h2 id="catalog-modal-title">{sector.name}</h2><p>{sector.description}</p></div>
-                    <button type="button" className="catalog-modal-close" onClick={() => setSelectedSector(null)} aria-label="Cerrar catálogo"><X size={22} /></button>
-                  </div>
-                  <div className="catalog-modal-brandline"><span>SELECCIÓN DE PRODUCTOS</span><span>{sector.products.length} PRODUCTOS DE MUESTRA</span></div>
-                  <div className="catalog-detail-list">
-                    {sector.products.map(([name, description], index) => (
-                      <article className="catalog-detail-row" key={name}>
-                        <span className="catalog-detail-number">{String(index + 1).padStart(2, '0')}</span>
-                        <div><h3>{name}</h3><p>{description}</p></div>
-                        <button type="button" onClick={() => { setSelectedProduct(name); setSelectedSector(null); document.getElementById('solicitud')?.scrollIntoView({ behavior: 'smooth' }) }}>Cotizar <ArrowUpRight size={15} /></button>
-                      </article>
-                    ))}
-                  </div>
-                  <div className="catalog-modal-footer"><span>Precios y disponibilidad sujetos a cotización.</span><button type="button" onClick={() => { setSelectedProduct(sector.name); setSelectedSector(null); document.getElementById('solicitud')?.scrollIntoView({ behavior: 'smooth' }) }}>Solicitar cotización del sector <ArrowRight size={16} /></button></div>
-                </section>
-              </div>
-            )
-          })()}
+
         </section>
 
         <section className="process-section" id="proceso">
