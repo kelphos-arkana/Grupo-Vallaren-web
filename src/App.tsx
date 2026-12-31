@@ -4,6 +4,31 @@ import {
   Globe2, Menu, PackageSearch, Search, ShieldCheck, Truck, X
 } from 'lucide-react'
 
+
+const catalogProducts = [
+  { name: 'Guantes de nitrilo negros', category: 'Protección y seguridad', detail: 'Guantes desechables para tareas de servicio, limpieza y trabajo.', tags: 'guantes nitrilo negro desechables' },
+  { name: 'Guantes de trabajo', category: 'Protección y seguridad', detail: 'Opciones para actividades de mantenimiento y operación.', tags: 'guantes industriales trabajo' },
+  { name: 'Lentes de protección', category: 'Protección y seguridad', detail: 'Protección visual para áreas de trabajo.', tags: 'lentes seguridad industrial' },
+  { name: 'Bolsas para residuos', category: 'Limpieza y mantenimiento', detail: 'Bolsas para recolección y manejo de residuos.', tags: 'bolsas basura residuos' },
+  { name: 'Paños de microfibra', category: 'Limpieza y mantenimiento', detail: 'Paños reutilizables para limpieza de superficies.', tags: 'microfibra paños limpieza' },
+  { name: 'Fibras y esponjas', category: 'Limpieza y mantenimiento', detail: 'Consumibles para limpieza de superficies y utensilios.', tags: 'fibras esponjas' },
+  { name: 'Atomizadores', category: 'Limpieza y mantenimiento', detail: 'Envases pulverizadores para soluciones de limpieza.', tags: 'atomizador pulverizador' },
+  { name: 'Trapeadores y accesorios', category: 'Limpieza y mantenimiento', detail: 'Artículos para limpieza de pisos y áreas comunes.', tags: 'trapeador mop' },
+  { name: 'Rollos de papel térmico', category: 'Empaque y comercio', detail: 'Rollos para terminales, cajas y sistemas de punto de venta.', tags: 'rollos térmicos ticket papel' },
+  { name: 'Etiquetas', category: 'Empaque y comercio', detail: 'Etiquetas para identificación, organización y operación.', tags: 'etiquetas adhesivas' },
+  { name: 'Cinta adhesiva', category: 'Empaque y comercio', detail: 'Cinta para cerrado de paquetes y tareas de embalaje.', tags: 'cinta empaque adhesiva' },
+  { name: 'Película stretch', category: 'Empaque y comercio', detail: 'Material para envolver y asegurar mercancía.', tags: 'playo stretch embalaje' },
+  { name: 'Bolsas para empaque', category: 'Empaque y comercio', detail: 'Bolsas para entrega, almacenamiento y presentación de productos.', tags: 'bolsas empaque plástico' },
+  { name: 'Vasos y tapas', category: 'Desechables para alimentos', detail: 'Artículos desechables para bebidas y servicio.', tags: 'vasos tapas cafetería' },
+  { name: 'Contenedores para alimentos', category: 'Desechables para alimentos', detail: 'Envases para preparación, conservación y entrega de alimentos.', tags: 'contenedores domos alimentos' },
+  { name: 'Servilletas y papel antigrasa', category: 'Desechables para alimentos', detail: 'Consumibles de papel para servicio y empaque de alimentos.', tags: 'servilletas papel antigrasa' },
+  { name: 'Cinchos plásticos', category: 'Taller y mantenimiento', detail: 'Sujetadores para organización y fijación de materiales.', tags: 'cinchos bridas nylon' },
+  { name: 'Cinta aislante', category: 'Taller y mantenimiento', detail: 'Cinta para trabajos generales de instalación y mantenimiento.', tags: 'cinta aislante eléctrica' },
+  { name: 'Lijas y abrasivos', category: 'Taller y mantenimiento', detail: 'Consumibles para preparación y acabado de superficies.', tags: 'lijas abrasivos' },
+  { name: 'Cinta de teflón', category: 'Taller y mantenimiento', detail: 'Cinta selladora para conexiones roscadas.', tags: 'teflón plomería sellado' },
+]
+const catalogCategories = ['Todos', ...Array.from(new Set(catalogProducts.map((product) => product.category)))]
+
 const navigation = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Qué hacemos', href: '#soluciones' },
@@ -15,6 +40,9 @@ const navigation = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [formNotice, setFormNotice] = useState(false)
+  const [catalogCategory, setCatalogCategory] = useState('Todos')
+  const [catalogSearch, setCatalogSearch] = useState('')
+  const [selectedProduct, setSelectedProduct] = useState('')
 
   function handlePrototypeSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -127,64 +155,62 @@ function App() {
           <div className="container">
             <div className="catalog-intro">
               <div>
-                <div className="eyebrow">MUESTRA COMERCIAL · POR SECTOR</div>
-                <h2>Soluciones para distintos tipos de <em>negocio.</em></h2>
+                <div className="eyebrow">CATÁLOGO COMERCIAL · PRODUCTOS</div>
+                <h2>Consumibles para el día a día de <em>tu negocio.</em></h2>
               </div>
-              <p>Esta selección es una muestra de las líneas de suministro que podemos explorar. Si buscas algo diferente, también podemos localizarlo y prepararte una propuesta.</p>
+              <p>Explora algunos de los productos que podemos cotizar. Si necesitas otra presentación, medida o un artículo distinto, también lo buscamos.</p>
             </div>
-            <div className="catalog-grid">
-              <article className="catalog-card catalog-mining">
-                <div className="catalog-card-top"><span className="catalog-number">01</span><span className="catalog-tag">INDUSTRIA</span></div>
-                <div className="catalog-symbol"><ShieldCheck size={25} /></div>
-                <h3>Minería e industria</h3>
-                <p>Consumibles para operación, mantenimiento y protección del personal.</p>
-                <ul><li>Guantes de nitrilo y de trabajo</li><li>Lentes y artículos de protección</li><li>Materiales de limpieza industrial</li><li>Cintas, cinchos y consumibles</li></ul>
-                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
-              </article>
-              <article className="catalog-card catalog-food">
-                <div className="catalog-card-top"><span className="catalog-number">02</span><span className="catalog-tag">ALIMENTOS</span></div>
-                <div className="catalog-symbol"><PackageSearch size={25} /></div>
-                <h3>Restaurantes y cafeterías</h3>
-                <p>Artículos de uso constante para preparación, servicio y entrega.</p>
-                <ul><li>Guantes desechables</li><li>Contenedores y vasos para alimentos</li><li>Bolsas y papel para empaque</li><li>Servilletas y consumibles de servicio</li></ul>
-                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
-              </article>
-              <article className="catalog-card catalog-clean">
-                <div className="catalog-card-top"><span className="catalog-number">03</span><span className="catalog-tag">MANTENIMIENTO</span></div>
-                <div className="catalog-symbol"><CheckCircle2 size={25} /></div>
-                <h3>Limpieza y mantenimiento</h3>
-                <p>Consumibles para conservar espacios, equipos y áreas de trabajo.</p>
-                <ul><li>Fibras, esponjas y paños de microfibra</li><li>Bolsas para residuos</li><li>Atomizadores y dispensadores</li><li>Trapeadores y accesorios</li></ul>
-                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
-              </article>
-              <article className="catalog-card catalog-retail">
-                <div className="catalog-card-top"><span className="catalog-number">04</span><span className="catalog-tag">COMERCIO</span></div>
-                <div className="catalog-symbol"><PackageSearch size={25} /></div>
-                <h3>Comercios y tiendas</h3>
-                <p>Materiales que facilitan el empaque, etiquetado y operación diaria.</p>
-                <ul><li>Bolsas de distintos materiales</li><li>Rollos térmicos y etiquetas</li><li>Cinta adhesiva y película stretch</li><li>Material de embalaje</li></ul>
-                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
-              </article>
-              <article className="catalog-card catalog-workshop">
-                <div className="catalog-card-top"><span className="catalog-number">05</span><span className="catalog-tag">SERVICIOS</span></div>
-                <div className="catalog-symbol"><Truck size={25} /></div>
-                <h3>Talleres y servicios</h3>
-                <p>Artículos de consumo frecuente para talleres y pequeños negocios.</p>
-                <ul><li>Guantes y paños de trabajo</li><li>Cinchos y cintas técnicas</li><li>Lijas y abrasivos</li><li>Consumibles de limpieza</li></ul>
-                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
-              </article>
-              <article className="catalog-card catalog-hospitality">
-                <div className="catalog-card-top"><span className="catalog-number">06</span><span className="catalog-tag">HOSPITALIDAD</span></div>
-                <div className="catalog-symbol"><Globe2 size={25} /></div>
-                <h3>Hoteles y servicios</h3>
-                <p>Suministros prácticos para limpieza, atención y mantenimiento.</p>
-                <ul><li>Bolsas y artículos de limpieza</li><li>Guantes desechables</li><li>Paños y fibras</li><li>Consumibles para áreas comunes</li></ul>
-                <a href="#solicitud">Consultar estos productos <ArrowUpRight size={16} /></a>
-              </article>
+
+            <div className="catalog-toolbar">
+              <label className="catalog-search">
+                <Search size={19} />
+                <input value={catalogSearch} onChange={(event) => setCatalogSearch(event.target.value)} placeholder="Buscar un producto..." aria-label="Buscar un producto" />
+              </label>
+              <div className="catalog-filters" aria-label="Filtrar por categoría">
+                {catalogCategories.map((category) => (
+                  <button key={category} type="button" className={catalogCategory === category ? 'catalog-filter active' : 'catalog-filter'} onClick={() => setCatalogCategory(category)}>{category}</button>
+                ))}
+              </div>
             </div>
-            <div className="catalog-footnote"><span>NOTA</span> Los productos mostrados son ilustrativos y representan líneas de suministro posibles. Disponibilidad, especificaciones, cantidades y precios se confirman mediante cotización.</div>
+
+            <div className="catalog-results-note">
+              <span>{catalogProducts.filter((product) => (catalogCategory === 'Todos' || product.category === catalogCategory) && (product.name + ' ' + product.tags).toLowerCase().includes(catalogSearch.toLowerCase())).length} productos de muestra</span>
+              <span>Todos se manejan mediante cotización</span>
+            </div>
+
+            <div className="catalog-product-grid">
+              {catalogProducts
+                .filter((product) => (catalogCategory === 'Todos' || product.category === catalogCategory) && (product.name + ' ' + product.tags).toLowerCase().includes(catalogSearch.toLowerCase()))
+                .map((product, index) => (
+                  <article className="catalog-product-card" key={product.name}>
+                    <div className="product-card-top">
+                      <span className="product-card-icon"><PackageSearch size={23} /></span>
+                      <span className="product-card-index">{String(index + 1).padStart(2, '0')}</span>
+                    </div>
+                    <span className="product-category">{product.category}</span>
+                    <h3>{product.name}</h3>
+                    <p>{product.detail}</p>
+                    <div className="product-card-bottom">
+                      <span className="quote-label">Precio por cotizar</span>
+                      <button type="button" onClick={() => { setSelectedProduct(product.name); document.getElementById('solicitud')?.scrollIntoView({ behavior: 'smooth' }) }}>
+                        Solicitar cotización <ArrowUpRight size={16} />
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              {catalogProducts.filter((product) => (catalogCategory === 'Todos' || product.category === catalogCategory) && (product.name + ' ' + product.tags).toLowerCase().includes(catalogSearch.toLowerCase())).length === 0 && (
+                <div className="catalog-empty">
+                  <Search size={25} />
+                  <h3>No encontramos ese producto.</h3>
+                  <p>Podemos buscarlo por ti. Escríbelo en la solicitud y revisaremos alternativas.</p>
+                  <a href="#solicitud">Solicitar una búsqueda <ArrowRight size={16} /></a>
+                </div>
+              )}
+            </div>
+
+            <div className="catalog-footnote"><span>IMPORTANTE</span> Este catálogo es una muestra comercial. No representa inventario confirmado. La disponibilidad, presentación, especificaciones, cantidades y precio se validan en cada cotización.</div>
             <div className="catalog-custom">
-              <div><span className="eyebrow">¿NO ENCUENTRAS LO QUE BUSCAS?</span><h3>Lo buscamos por ti.</h3><p>Cuéntanos qué producto necesitas, aunque no aparezca en esta muestra. Grupo Vallaren puede investigar alternativas nacionales e internacionales.</p></div>
+              <div><span className="eyebrow">¿NO ENCUENTRAS LO QUE BUSCAS?</span><h3>Lo buscamos por ti.</h3><p>Comparte el producto y las características que necesitas. Grupo Vallaren investigará alternativas y te presentará una propuesta.</p></div>
               <a className="button button-primary" href="#solicitud">Solicitar un producto <ArrowRight size={18} /></a>
             </div>
           </div>
@@ -233,7 +259,7 @@ function App() {
             </div>
             <form className="request-form" onSubmit={handlePrototypeSubmit}>
               <div className="form-heading"><span>01 / NUEVA SOLICITUD</span><h3>Describe lo que necesitas</h3></div>
-              <label>Producto o material<input required placeholder="Ej. Bolsas de basura industriales" /></label>
+              <label>Producto o material<input required value={selectedProduct} onChange={(event) => setSelectedProduct(event.target.value)} placeholder="Ej. Bolsas de basura industriales" /></label>
               <div className="form-row">
                 <label>Cantidad aproximada<input required placeholder="Ej. 10,000 piezas" /></label>
                 <label>Unidad de medida<select defaultValue=""><option value="" disabled>Seleccionar</option><option>Piezas</option><option>Cajas</option><option>Paquetes</option><option>Kilogramos</option><option>Litros</option><option>Otra</option></select></label>
