@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Clock3,
-  Globe2, Menu, PackageSearch, Search, ShieldCheck, Truck, X
+  Globe2, Menu, PackageSearch, Search, ShieldCheck, Truck
 } from 'lucide-react'
 
 
