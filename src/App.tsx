@@ -22,6 +22,51 @@ const navigation = [
   { label: 'Nosotros', href: '#nosotros' },
 ]
 
+function productSlug(name: string) {
+  return name.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+function ProductDetailPage({ sector, product, index }: { sector: (typeof sectorCatalogs)[number], product: string[], index: number }) {
+  const [showDetails, setShowDetails] = useState(false)
+  const [showQuoteInfo, setShowQuoteInfo] = useState(false)
+  const productName = product[0]
+  const description = product[1]
+  const quoteUrl = `/?producto=${encodeURIComponent(productName)}&sector=${encodeURIComponent(sector.name)}#solicitud`
+  const specificationItems = [
+    ['Material', 'Se confirma según el uso y la alternativa disponible.'],
+    ['Medidas y dimensiones', 'Se definen de acuerdo con los requerimientos del cliente.'],
+    ['Presentación y empaque', 'Se confirman según proveedor y volumen solicitado.'],
+    ['Color o variante', 'Sujeto a las opciones disponibles para cotización.'],
+  ]
+
+  return (
+    <div className="site-shell catalog-page-shell">
+      <div className="topline"><div className="container topline-inner"><span>Abastecimiento inteligente para empresas</span><span className="topline-note">GRUPO VALLAREN · FICHA DE PRODUCTO</span></div></div>
+      <header className="header"><div className="container nav-wrap"><a className="brand" href="/" aria-label="Grupo Vallaren, inicio"><img src="/logo-vallaren.svg" alt="Grupo Vallaren" /></a><nav className="catalog-page-nav"><a href={`/catalogo/${sector.id}`}>Volver al catálogo</a><a href={quoteUrl} className="nav-cta">Cotizar producto <ArrowUpRight size={16} /></a></nav></div></header>
+      <main>
+        <section className="catalog-page-hero product-detail-hero"><div className="container">
+          <a className="catalog-back-link" href={`/catalogo/${sector.id}`}><ArrowRight size={15} /> Volver a {sector.name}</a>
+          <div className="eyebrow">GRUPO VALLAREN · {sector.tag}</div>
+          <div className="product-detail-heading"><div><span className="product-detail-index">PRODUCTO {String(index + 1).padStart(2, '0')}</span><h1>{productName}</h1><p>{description}</p></div><span className="catalog-page-tag">COTIZACIÓN BAJO SOLICITUD</span></div>
+        </div></section>
+        <section className="product-detail-section"><div className="container product-detail-layout">
+          <div className="product-detail-main">
+            <div className="product-detail-image"><div className="product-image-placeholder"><PackageSearch size={44} /><span>Fotografía original pendiente de integrar</span></div><small>IMAGEN DE PRODUCTO</small></div>
+            <div className="product-detail-description"><span className="product-detail-kicker">DESCRIPCIÓN</span><h2>Una solución de suministro para tu operación.</h2><p>{description} En Grupo Vallaren podemos revisar alternativas de abastecimiento de acuerdo con la cantidad, el uso y las características que necesites.</p></div>
+            <div className="product-specification-panel"><div className="product-panel-heading"><div><span className="product-detail-kicker">INFORMACIÓN TÉCNICA</span><h2>Características por definir</h2></div><button type="button" className="product-expand-button" onClick={() => setShowDetails(!showDetails)}>{showDetails ? 'Ocultar' : 'Ver detalles'} <ArrowDown size={15} /></button></div><p className="product-panel-intro">Para ofrecerte una opción adecuada, confirmaremos estos datos durante la cotización:</p><div className="product-specification-grid">{specificationItems.map(([label, value]) => <div className="product-specification-item" key={label}><span>{label}</span><p>{showDetails ? value : 'A confirmar en cotización'}</p></div>)}</div></div>
+          </div>
+          <aside className="product-detail-aside">
+            <div className="product-quote-card"><span className="product-detail-kicker">SOLICITA INFORMACIÓN</span><h2>¿Este es el producto que buscas?</h2><p>Cuéntanos cuánto necesitas y qué características debe cumplir. Prepararemos una propuesta de acuerdo con tu solicitud.</p><a className="button button-primary product-quote-button" href={quoteUrl}>Solicitar cotización <ArrowUpRight size={17} /></a><div className="product-quote-meta"><span><Clock3 size={16} /> Propuesta objetivo: 2 a 3 días hábiles</span><span><ShieldCheck size={16} /> Compra directamente con Vallaren</span></div></div>
+            <div className="product-quote-card product-quote-secondary"><span className="product-detail-kicker">¿NECESITAS ALGO ESPECÍFICO?</span><h3>Cuéntanos tus requisitos.</h3><p>Podemos buscar otras presentaciones, materiales o alternativas, incluso si no aparecen en esta ficha.</p><button type="button" className="product-text-button" onClick={() => setShowQuoteInfo(!showQuoteInfo)}>{showQuoteInfo ? 'Cerrar información' : '¿Qué datos conviene compartir?'} <ArrowDown size={14} /></button>{showQuoteInfo && <ul className="product-info-list"><li>Cantidad aproximada y frecuencia de compra.</li><li>Medidas, material o presentación deseada.</li><li>Ciudad o lugar de entrega.</li><li>Fotografía o referencia, si cuentas con ella.</li></ul>}</div>
+          </aside>
+        </div></section>
+        <section className="product-related-section"><div className="container"><div className="product-related-heading"><div><span className="product-detail-kicker">MISMO SECTOR</span><h2>Otros productos de {sector.name}</h2></div><a href={`/catalogo/${sector.id}`}>Ver catálogo completo <ArrowUpRight size={15} /></a></div><div className="product-related-grid">{sector.products.filter(item => item[0] !== productName).slice(0,3).map(item => <a className="product-related-card" href={`/producto/${sector.id}/${productSlug(item[0])}`} key={item[0]}><span>{sector.tag}</span><strong>{item[0]}</strong><small>Consultar ficha <ArrowUpRight size={13} /></small></a>)}</div></div></section>
+      </main>
+      <footer className="footer"><div className="container footer-bottom"><span>© {new Date().getFullYear()} Grupo Vallaren. Todos los derechos reservados.</span><a href="/">Volver al inicio</a></div></footer>
+    </div>
+  )
+}
+
 function CatalogSectorPage({ sector }: { sector: (typeof sectorCatalogs)[number] }) {
   return (
     <div className="site-shell catalog-page-shell">
@@ -46,8 +91,8 @@ function CatalogSectorPage({ sector }: { sector: (typeof sectorCatalogs)[number]
             <div className="catalog-products-grid">
               {sector.products.map(([name, description], index) => (
                 <article className="catalog-product-card" key={name}>
-                  <div className="catalog-product-image"><span>Fotografía de producto pendiente</span><small>{String(index + 1).padStart(2, '0')}</small></div>
-                  <div className="catalog-product-copy"><span className="catalog-product-kicker">GRUPO VALLAREN · {sector.tag}</span><h2>{name}</h2><p>{description}</p><a href={`/?producto=${encodeURIComponent(name)}#solicitud`} className="catalog-product-quote">Solicitar cotización <ArrowUpRight size={16} /></a></div>
+                  <a className="catalog-product-image" href={`/producto/${sector.id}/${productSlug(name)}`} aria-label={`Ver ficha de ${name}`}><span>Fotografía original pendiente de integrar</span><small>{String(index + 1).padStart(2, '0')}</small></a>
+                  <div className="catalog-product-copy"><span className="catalog-product-kicker">GRUPO VALLAREN · {sector.tag}</span><h2>{name}</h2><p>{description}</p><div className="catalog-product-actions"><a href={`/producto/${sector.id}/${productSlug(name)}`} className="catalog-product-detail">Ver ficha <ArrowUpRight size={15} /></a><a href={`/?producto=${encodeURIComponent(name)}&sector=${encodeURIComponent(sector.name)}#solicitud`} className="catalog-product-quote">Cotizar <ArrowUpRight size={15} /></a></div></div>
                 </article>
               ))}
             </div>
@@ -283,7 +328,14 @@ function HomePage() {
 }
 
 function App() {
-  const catalogMatch = window.location.pathname.match(/^\/catalogo\/([^/]+)\/?$/)
+  const productMatch = window.location.pathname.match(/^\\/producto\\/([^/]+)\\/([^/]+)\\/?$/)
+  if (productMatch) {
+    const sector = sectorCatalogs.find((item) => item.id === productMatch[1])
+    const productIndex = sector?.products.findIndex((item) => productSlug(item[0]) === productMatch[2]) ?? -1
+    if (sector && productIndex >= 0) return <ProductDetailPage sector={sector} product={sector.products[productIndex]} index={productIndex} />
+    return <main className="catalog-not-found"><h1>Producto no encontrado</h1><a href="/#catalogo">Volver a los sectores</a></main>
+  }
+  const catalogMatch = window.location.pathname.match(/^\\/catalogo\\/([^/]+)\\/?$/)
   if (catalogMatch) {
     const sector = sectorCatalogs.find((item) => item.id === catalogMatch[1])
     if (sector) return <CatalogSectorPage sector={sector} />
