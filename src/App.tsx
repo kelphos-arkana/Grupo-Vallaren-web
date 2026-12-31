@@ -68,7 +68,7 @@ function App() {
               <div className="visual-orbit orbit-one" />
               <div className="visual-orbit orbit-two" />
               <div className="visual-center">
-                <div className="visual-mark">V</div>
+                <img className="visual-mark" src="/logo-mark.svg" alt="Símbolo de Grupo Vallaren" />
                 <span>GRUPO<br /><strong>VALLAREN</strong></span>
               </div>
               <div className="float-card float-card-top"><span className="float-icon"><PackageSearch size={20} /></span><span><b>Buscamos</b><small>La mejor alternativa</small></span></div>
@@ -210,7 +210,7 @@ function App() {
         <section className="section why-section" id="nosotros">
           <div className="container why-grid">
             <div className="why-visual">
-              <div className="why-visual-inner"><div className="why-symbol">V</div><span>CONEXIÓN QUE<br /><strong>GENERA VALOR</strong></span></div>
+              <div className="why-visual-inner"><img className="why-symbol" src="/logo-mark.svg" alt="Símbolo de Grupo Vallaren" /><span>CONEXIÓN QUE<br /><strong>GENERA VALOR</strong></span></div>
               <div className="why-caption">GRUPO VALLAREN <span>·</span> ABASTECIMIENTO</div>
             </div>
             <div className="why-copy">
