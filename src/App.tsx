@@ -298,7 +298,7 @@ function HomePage() {
               </div>
               <label>Características o especificaciones<textarea required rows={3} placeholder="Medidas, material, presentación, uso, marca de referencia..." /></label>
               <label className="form-file-field">Fotografías o documentos de referencia <input type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" onChange={(event) => setSelectedFiles(Array.from(event.target.files ?? []))} /><small>Adjunta imágenes, fichas técnicas o documentos que ayuden a identificar el producto.</small></label>
-              {selectedFiles.length > 0 && <ul className="selected-file-list">{selectedFiles.map((file, index) => <li key={file.name + index}>{file.name} <span>{Math.max(1, Math.round(file.size / 1024))} KB</span></li>)}</ul>
+              {selectedFiles.length > 0 && <ul className="selected-file-list">{selectedFiles.map((file, index) => <li key={file.name + index}>{file.name} <span>{Math.max(1, Math.round(file.size / 1024))} KB</span></li>)}</ul>}
               <label>Ciudad o lugar de entrega<input required placeholder="Ej. Zacatecas, Zacatecas" /></label>
               <div className="form-row">
                 <label>Nombre<input required placeholder="Tu nombre" /></label>
@@ -333,14 +333,14 @@ function HomePage() {
 }
 
 function App() {
-  const productMatch = window.location.pathname.match(/^\\/producto\\/([^/]+)\\/([^/]+)\\/?$/)
+  const productMatch = window.location.pathname.match(/^\/producto\/([^/]+)\/([^/]+)\/?$/)
   if (productMatch) {
     const sector = sectorCatalogs.find((item) => item.id === productMatch[1])
     const productIndex = sector?.products.findIndex((item) => productSlug(item[0]) === productMatch[2]) ?? -1
     if (sector && productIndex >= 0) return <ProductDetailPage sector={sector} product={sector.products[productIndex]} index={productIndex} />
     return <main className="catalog-not-found"><h1>Producto no encontrado</h1><a href="/#catalogo">Volver a los sectores</a></main>
   }
-  const catalogMatch = window.location.pathname.match(/^\\/catalogo\\/([^/]+)\\/?$/)
+  const catalogMatch = window.location.pathname.match(/^\/catalogo\/([^/]+)\/?$/)
   if (catalogMatch) {
     const sector = sectorCatalogs.find((item) => item.id === catalogMatch[1])
     if (sector) return <CatalogSectorPage sector={sector} />
