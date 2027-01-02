@@ -1,7 +1,7 @@
 import PortalPage from './PortalPage'
 import { useState, type FormEvent } from 'react'
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Clock3,
+  ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Clock3, ClipboardList,
   Globe2, Menu, PackageSearch, Search, ShieldCheck, Truck, X
 } from 'lucide-react'
 
