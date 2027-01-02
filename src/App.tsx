@@ -352,7 +352,7 @@ function HomePage() {
 }
 
 function App() {
-  if (window.location.pathname.replace(/\\/$/, '') === '/acceso') return <PortalPage />
+  if (window.location.pathname.replace(/\/$/, '') === '/acceso') return <PortalPage />
   const productMatch = window.location.pathname.match(/^\/producto\/([^/]+)\/([^/]+)\/?$/)
   if (productMatch) {
     const sector = sectorCatalogs.find((item) => item.id === productMatch[1])
