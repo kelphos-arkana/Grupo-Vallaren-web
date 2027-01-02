@@ -154,6 +154,31 @@ on storage.objects for all to authenticated
 using (bucket_id = 'request-attachments' and public.is_vallaren_admin())
 with check (bucket_id = 'request-attachments' and public.is_vallaren_admin());
 
--- Nota: el catálogo público no debe consultar ni mostrar internal_cost,
--- internal_price o internal_notes. Más adelante se expondrá una vista pública
--- con columnas permitidas y el panel usará una función/consulta administrativa.
+-- Separar el catálogo público de los datos internos de coste/precio.
+-- La tabla products no se concede a anon; el sitio consulta solo esta vista.
+drop view if exists public.catalog_products;
+create view public.catalog_products
+with (security_barrier = true)
+as
+select
+  p.id,
+  p.category_id,
+  c.name as category_name,
+  c.slug as category_slug,
+  p.name,
+  p.slug,
+  p.short_description,
+  p.description,
+  p.image_path,
+  p.sort_order
+from public.products p
+join public.categories c on c.id = p.category_id
+where p.is_published = true and c.is_published = true;
+
+revoke all on public.products from anon;
+grant select, insert, update, delete on public.products to authenticated;
+grant select on public.catalog_products to anon, authenticated;
+grant select on public.categories to anon, authenticated;
+grant insert on public.requests to anon, authenticated;
+grant select, insert, update, delete on public.requests to authenticated;
+grant select, insert, update, delete on public.quotes to authenticated;
