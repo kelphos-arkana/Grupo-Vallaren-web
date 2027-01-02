@@ -69,6 +69,7 @@ function ProductDetailPage({ sector, product, index }: { sector: (typeof sectorC
 }
 
 function CatalogSectorPage({ sector }: { sector: (typeof sectorCatalogs)[number] }) {
+  const sectorIndex = sectorCatalogs.findIndex(item => item.id === sector.id) + 1
   return (
     <div className="site-shell catalog-page-shell">
       <div className="topline"><div className="container topline-inner"><span>Abastecimiento inteligente para empresas</span><span className="topline-note">GRUPO VALLAREN · CATÁLOGO COMERCIAL</span></div></div>
@@ -78,13 +79,16 @@ function CatalogSectorPage({ sector }: { sector: (typeof sectorCatalogs)[number]
           <nav className="catalog-page-nav"><a href="/#catalogo">Todos los sectores</a><a href="/#solicitud" className="nav-cta">Solicitar producto <ArrowUpRight size={16} /></a></nav>
         </div>
       </header>
-      <main>
+      <main className="catalog-document">
         <section className="catalog-page-hero">
           <div className="container">
             <a className="catalog-back-link" href="/#catalogo"><ArrowRight size={15} /> Volver a sectores y catálogos</a>
-            <div className="eyebrow">GRUPO VALLAREN · CATÁLOGO POR SECTOR</div>
-            <div className="catalog-page-heading"><div><h1>{sector.name}</h1><p>{sector.description}</p></div><span className="catalog-page-tag">{sector.tag}</span></div>
-            <div className="catalog-page-rule"><span>SELECCIÓN DE PRODUCTOS</span><span>{sector.products.length} LÍNEAS DE PRODUCTO</span></div>
+            <div className="catalog-document-heading">
+              <div className="catalog-document-number">{String(sectorIndex).padStart(2, '0')}</div>
+              <div className="catalog-document-title"><span>GRUPO VALLAREN · CATÁLOGO DE PRODUCTOS</span><h1>{sector.name}</h1><p>{sector.description}</p></div>
+              <div className="catalog-document-tag">{sector.tag}</div>
+            </div>
+            <div className="catalog-document-meta"><span>SELECCIÓN DE PRODUCTOS</span><span>{String(sector.products.length).padStart(2, '0')} PRODUCTOS</span></div>
           </div>
         </section>
         <section className="catalog-products-section">
@@ -92,12 +96,25 @@ function CatalogSectorPage({ sector }: { sector: (typeof sectorCatalogs)[number]
             <div className="catalog-products-grid">
               {sector.products.map(([name, description], index) => (
                 <article className="catalog-product-card" key={name}>
-                  <a className="catalog-product-image" href={`/producto/${sector.id}/${productSlug(name)}`} aria-label={`Ver ficha de ${name}`}><span>Fotografía original pendiente de integrar</span><small>{String(index + 1).padStart(2, '0')}</small></a>
-                  <div className="catalog-product-copy"><span className="catalog-product-kicker">GRUPO VALLAREN · {sector.tag}</span><h2>{name}</h2><p>{description}</p><div className="catalog-product-actions"><a href={`/producto/${sector.id}/${productSlug(name)}`} className="catalog-product-detail">Ver ficha <ArrowUpRight size={15} /></a><a href={`/?producto=${encodeURIComponent(name)}&sector=${encodeURIComponent(sector.name)}#solicitud`} className="catalog-product-quote">Cotizar <ArrowUpRight size={15} /></a></div></div>
+                  <a className="catalog-product-image" href={`/producto/${sector.id}/${productSlug(name)}`} aria-label={`Ver ficha de ${name}`}>
+                    <span className="catalog-image-pending"><PackageSearch size={27} /><small>Fotografía del producto</small></span>
+                    <b className="catalog-product-code">{String(sectorIndex).padStart(2, '0')}{String(index + 1).padStart(2, '0')}</b>
+                  </a>
+                  <div className="catalog-product-copy">
+                    <h2>{name}</h2>
+                    <p>{description}</p>
+                    <div className="catalog-product-data">
+                      <div><span><PackageSearch size={14} /> PRESENTACIÓN</span><strong>Por confirmar</strong></div>
+                      <div><span><span className="catalog-price-symbol">$</span> PRECIO</span><strong>Cotizar</strong></div>
+                      <div><span><ClipboardList size={14} /> CANTIDAD</span><strong>Según solicitud</strong></div>
+                      <div><span><Clock3 size={14} /> DISPONIBILIDAD</span><strong>Por confirmar</strong></div>
+                    </div>
+                    <div className="catalog-product-actions"><a href={`/producto/${sector.id}/${productSlug(name)}`} className="catalog-product-detail">Ver ficha <ArrowUpRight size={15} /></a><a href={`/?producto=${encodeURIComponent(name)}&sector=${encodeURIComponent(sector.name)}#solicitud`} className="catalog-product-quote">Cotizar <ArrowUpRight size={15} /></a></div>
+                  </div>
                 </article>
               ))}
             </div>
-            <div className="catalog-page-notice"><strong>Información comercial:</strong> Este catálogo es una muestra de líneas de suministro. Presentaciones, materiales, especificaciones, cantidades, disponibilidad y precios se confirman mediante cotización.</div>
+            <div className="catalog-page-notice"><strong>Información comercial:</strong> Esta selección es una muestra de líneas de suministro. Presentaciones, materiales, especificaciones, cantidades, disponibilidad y precios se confirman mediante cotización.</div>
             <div className="catalog-page-custom"><div><span className="eyebrow">¿BUSCAS ALGO DIFERENTE?</span><h2>También podemos encontrarlo.</h2><p>Si necesitas un producto que no aparece aquí, cuéntanos qué estás buscando y prepararemos una propuesta.</p></div><a className="button button-primary" href="/#solicitud">Solicitar otro producto <ArrowRight size={18} /></a></div>
             <div className="catalog-sector-switch"><span>EXPLORA OTROS SECTORES</span><div>{sectorCatalogs.filter(item => item.id !== sector.id).map(item => <a key={item.id} href={`/catalogo/${item.id}`}>{item.name} <ArrowUpRight size={13} /></a>)}</div></div>
           </div>
